@@ -31,10 +31,16 @@ Conviene seguir el orden, pero cada carpeta funciona por separado.
 
 ## Cómo empezar
 
+Descarga las guías y arranca la primera:
+
 ```sh
-cd 01-nodes-and-edges
+git clone https://github.com/dimolinas/langgraph-guia.git
+cd langgraph-guia/01-nodes-and-edges
 docker compose up
 ```
+
+Si no usas Git, elige **Code** → **Download ZIP** en la página del repositorio, descomprime el archivo y ejecuta
+`docker compose up` dentro de la carpeta `01-nodes-and-edges`.
 
 Abre <http://localhost:8801>. El notebook aparece listo: ejecuta cada celda con <kbd>Shift</kbd> + <kbd>Enter</kbd>.
 Para terminar, presiona <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.

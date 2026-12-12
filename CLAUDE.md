@@ -19,7 +19,8 @@ Owner: Dan, a data engineer. Reply to him in Spanish and explain new concepts br
   reader changes and runs again.
 - Open models on Ollama, and the texts say so. Cloud services (Groq, Amazon Bedrock) are only mentioned, as the way out for a
   computer that cannot run the model. The guides stay on the open models.
-- The repository is local for now. Never create a remote, push or publish unless Dan asks.
+- The repository is on GitHub as `dimolinas/langgraph-guia` since 2026-12-12. Never push again, or change who can see it,
+  unless Dan asks.
 
 **Defaults chosen while planning (Dan may change them)**
 - What the reader reads is in Spanish: the markdown cells, the READMEs, the prompts, the example messages and the labels
