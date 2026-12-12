@@ -1,0 +1,82 @@
+[
+  {
+    "id": "horario",
+    "text": "El Café Marmoleja abre de martes a sábado, de 7:30 a. m. a 8:10 p. m. Los domingos abre solo de 9:00 a. m. a 1:00 p. m. Los lunes está cerrado."
+  },
+  {
+    "id": "bebida-casa",
+    "text": "La bebida de la casa se llama Tormenta Rosa. Lleva café de filtro frío, leche de avena, jarabe de guayaba y una pizca de sal rosada."
+  },
+  {
+    "id": "wifi",
+    "text": "La clave del wifi cambia cada día y está escrita en la pizarra verde, junto a la caja. Solo funciona para quien haya pedido algo en las últimas tres horas."
+  },
+  {
+    "id": "mascotas",
+    "text": "Se aceptan perros pequeños, de menos de 9 kilos, siempre que estén en la terraza. Dentro del local solo se permiten gatos que vengan en transportadora."
+  },
+  {
+    "id": "reservas",
+    "text": "Las mesas se reservan únicamente para grupos de seis o más personas, con dos días de antelación. Se reserva escribiendo al correo reservas@marmoleja.example."
+  },
+  {
+    "id": "intercambio-libros",
+    "text": "Todos los jueves a las 6:15 p. m. hay intercambio de libros. Cada persona trae un libro, lo deja en el carrito azul y se lleva otro distinto."
+  },
+  {
+    "id": "pago",
+    "text": "El café no recibe tarjetas de crédito. Se paga en efectivo o por transferencia. Las propinas se reparten entre todo el equipo cada viernes."
+  },
+  {
+    "id": "fundadora",
+    "text": "La fundadora del café es Ximena, una antigua técnica de relojes. Abrió el local en 2017 en una casa que antes fue una relojería."
+  },
+  {
+    "id": "pastel",
+    "text": "El pastel más pedido es el de zanahoria con cardamomo. Se hornea cada madrugada y casi siempre se agota antes de las 2:00 p. m."
+  },
+  {
+    "id": "granos",
+    "text": "El café en grano viene de una finca de 14 hectáreas en las montañas de Ocaña. Se tuesta los lunes en el sótano del local."
+  },
+  {
+    "id": "leche",
+    "text": "Hay leche de avena, de almendra y de cabra. No se ofrece leche de soya porque una de las baristas es alérgica."
+  },
+  {
+    "id": "tamanos",
+    "text": "Las bebidas calientes se sirven en tres tazas de cerámica: la Pulga de 120 ml, la Mediana de 240 ml y la Gigante de 400 ml."
+  },
+  {
+    "id": "enchufes",
+    "text": "Hay enchufes solo en las seis mesas de la ventana. Las mesas del centro no tienen, para que la gente converse en lugar de trabajar."
+  },
+  {
+    "id": "silencio",
+    "text": "Entre las 2:00 y las 4:00 p. m. rige la hora del silencio: no se permiten llamadas ni música, y quien llame debe salir a la terraza."
+  },
+  {
+    "id": "taller",
+    "text": "El primer sábado de cada mes, a las 10:00 a. m., hay un taller de cata de café. Cuesta 18.000 pesos e incluye cinco muestras. Los cupos son doce."
+  },
+  {
+    "id": "accesibilidad",
+    "text": "La entrada tiene una rampa de madera por el costado izquierdo. El baño adaptado está en el primer piso, al fondo, y la llave se pide en la caja."
+  },
+  {
+    "id": "estudiantes",
+    "text": "Quien muestre un carné universitario vigente recibe una Pulga de café gratis con cada Mediana que compre, de martes a jueves."
+  },
+  {
+    "id": "parqueadero",
+    "text": "El café no tiene parqueadero propio. Hay un cicloparqueadero para ocho bicicletas frente a la puerta, y el casco se puede dejar gratis en un casillero."
+  },
+  {
+    "id": "desayuno",
+    "text": "El desayuno se sirve hasta las 11:30 a. m. El plato fijo es el huevo pericoso con arepa de maíz morado."
+  },
+  {
+    "id": "regalos",
+    "text": "En la tienda del café se vende una taza de cerámica azul hecha en Ráquira. Cuesta 42.000 pesos y la segunda lleva diez por ciento de descuento."
+  }
+]
