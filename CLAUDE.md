@@ -180,8 +180,8 @@ Measured on Dan's Mac (M4 Pro, 24 GB, Docker VM with 8 GB) on 2026-12-12:
 - A container reaches the host's Ollama at `host.docker.internal:11434`, with and without the `host-gateway` entry, even
   though Ollama listens only on 127.0.0.1. Not tested on Linux or Windows: say so in the README.
 - Why Ollama is not a container: on a Mac, containers cannot use the Apple GPU, and gpt-oss:20b takes 12.8 GB loaded.
-- Each guide's image takes about 456 MB on disk, of which about 320 MB are the shared layer (JupyterLab and LangGraph);
-  a running guide uses about 72 MB of memory.
+- `docker images` shows about 608 MB for each guide, but they share almost all of it: the five together take about 680 MB, and
+  about 1 GB with Weaviate (276 MB) and Mailpit (61 MB). A running guide uses about 72 MB of memory.
 - JupyterLab draws `text/vnd.mermaid` outputs, also the ones saved in the notebook, without any external service. GitHub
   does not, which is why each README has its own mermaid block.
 - Jupyter answers 200 to `localhost` and `127.0.0.1` and 403 to any other Host header.

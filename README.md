@@ -26,6 +26,7 @@ Conviene seguir el orden, pero cada carpeta funciona por separado.
   ollama pull gpt-oss:20b        # 13 GB; ocupa unos 13 GB de memoria mientras se usa
   ollama pull embeddinggemma     # solo para la guía 3
   ```
+- Cerca de 1 GB de disco para las imágenes de Docker de las cinco guías, aparte de los modelos.
 - Internet para las guías 2 y 5, que consultan el clima.
 
 ## Cómo empezar
