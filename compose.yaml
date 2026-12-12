@@ -1,0 +1,7 @@
+# Every guide from one place: `docker compose up guide3`. Each folder also works on its own.
+include:
+  - 01-nodes-and-edges/compose.yaml
+  - 02-calling-apis/compose.yaml
+  - 03-vector-database/compose.yaml
+  - 04-memory-and-approval/compose.yaml
+  - 05-parallel-tasks/compose.yaml

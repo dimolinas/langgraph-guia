@@ -1,0 +1,13 @@
+services:
+  guide5:
+    build: .
+    image: langgraph-guide-5
+    ports:
+      - "127.0.0.1:8805:8888"
+    volumes:
+      - .:/guide
+    environment:
+      MODEL: ${MODEL:-gpt-oss:20b}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

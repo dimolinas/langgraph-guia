@@ -1,0 +1,21 @@
+services:
+  guide4:
+    build: .
+    image: langgraph-guide-4
+    ports:
+      - "127.0.0.1:8804:8888"
+    volumes:
+      - .:/guide
+    environment:
+      MODEL: ${MODEL:-gpt-oss:20b}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - mail
+
+  # A test mailbox: it keeps every email and delivers none. Web page at http://localhost:8814
+  mail:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-8814}:8025"
