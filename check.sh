@@ -15,10 +15,13 @@ trap 'compose down -v >/dev/null 2>&1' EXIT
 
 failed=0
 for n in "$@"; do
-  if [ "$save" = yes ]; then out="--inplace"; else out="--output-dir=/tmp"; fi
+  run="jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300"
+  if [ "$save" = yes ]
+  then run="$run --inplace guide.ipynb && jupyter nbconvert --coalesce-streams guide.ipynb"   # joins the printed lines
+  else run="$run --output-dir=/tmp guide.ipynb"
+  fi
   start=$SECONDS
-  if compose build -q "guide$n" && compose run --rm -T "guide$n" \
-      jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 $out guide.ipynb >"/tmp/langgraph-check-$n.log" 2>&1
+  if { compose build -q "guide$n" && compose run --rm -T "guide$n" bash -c "$run"; } >"/tmp/langgraph-check-$n.log" 2>&1
   then echo "guide $n: ok ($((SECONDS - start)) s)"
   else echo "guide $n: FAILED, see /tmp/langgraph-check-$n.log"; failed=1
   fi
