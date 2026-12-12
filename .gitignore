@@ -1,0 +1,8 @@
+.DS_Store
+.env
+__pycache__/
+.ipynb_checkpoints/
+.jupyter/
+.virtual_documents/
+# La memoria que crea la guía 4
+04-memoria-y-permiso/datos/
