@@ -18,7 +18,9 @@ Owner: Dan, a data engineer. Reply to him in Spanish and explain new concepts br
 - No exercises: the guides have no "Para practicar" section and no solutions. The interactive part is the cells that the
   reader changes and runs again.
 - Open models on Ollama, and the texts say so. Cloud services (Groq, Amazon Bedrock) are only mentioned, as the way out for a
-  computer that cannot run the model. The guides stay on the open models.
+  computer that cannot run the model. The guides stay on the open models: the READMEs describe those services, and nothing of
+  them is installed or tested here.
+- The READMEs are formal, because the professor reads them, and the root one states the hardware that the models need.
 - The repository is on GitHub as `dimolinas/langgraph-guia` since 2026-12-12. Never push again, or change who can see it,
   unless Dan asks.
 
@@ -33,7 +35,7 @@ Owner: Dan, a data engineer. Reply to him in Spanish and explain new concepts br
 
 ```
 langgraph-guia/
-├── README.md                  requirements, table of guides, how to run, how to change the model, common problems
+├── README.md                  table of guides, hardware, alternatives to the default model, how to run, common problems
 ├── CLAUDE.md
 ├── compose.yaml               `include:` of the five, to start any of them from the root
 ├── check.sh                   runs the notebooks end to end in their containers and reports ok or FAILED
@@ -83,7 +85,7 @@ A folder must work on its own: someone who copies only that folder can run it.
 - The guide ends where its content ends: no exercises and no summary.
 
 **Text**
-- Spanish, addressing the reader as "tú", with accents and opening signs (¿ ¡). Short sentences, plain words.
+- Spanish, with accents and opening signs (¿ ¡). Short sentences, plain words. The notebooks address the reader as "tú".
 - Explain each LangGraph term in one sentence the first time it appears, then use its API name in code font. In Spanish:
   estado, nodo, arista, arista condicional, herramienta, hilo, punto de guardado.
 - Say what happens and why. No hype, no emojis, no filler, no closing summary that repeats the guide.
@@ -100,8 +102,9 @@ A folder must work on its own: someone who copies only that folder can run it.
 - The folder is mounted on `/guide`, so what the reader changes stays on their computer.
 - Every published port is on `127.0.0.1`. Weaviate publishes none.
 
-**README of each guide**: in Spanish and short. What it does, the command to run it and the address to open, the graph as
-a ```mermaid block (GitHub draws it), what to look at, and what to do if something fails.
+**READMEs** (the root one and one per guide): formal, impersonal Spanish («se ejecuta», «es necesario»). No "tú", no "nosotros",
+no colloquial expressions. The one of each guide is short: what it builds and which concepts it presents, Ejecución (command and
+address), Estructura del grafo (a ```mermaid block, which GitHub draws), Aspectos por observar and Solución de problemas.
 
 ## The guides
 
@@ -182,7 +185,11 @@ Measured on Dan's Mac (M4 Pro, 24 GB, Docker VM with 8 GB) on 2026-12-12:
   though Ollama listens only on 127.0.0.1. Not tested on Linux or Windows: say so in the README.
 - Why Ollama is not a container: on a Mac, containers cannot use the Apple GPU, and gpt-oss:20b takes 12.8 GB loaded.
 - `docker images` shows about 608 MB for each guide, but they share almost all of it: the five together take about 680 MB, and
-  about 1 GB with Weaviate (276 MB) and Mailpit (61 MB). A running guide uses about 72 MB of memory.
+  about 1 GB with Weaviate (276 MB) and Mailpit (61 MB). A running guide uses 150–215 MB of memory, and Weaviate 170 MB more.
+- Memory of the models with the settings of the guides: gpt-oss:20b 12.7 GB, qwen3:8b 5.8 GB, embeddinggemma 0.69 GB. Without
+  the GPU (`num_gpu=0`) gpt-oss:20b takes 14.0 GB and writes 12.7 tokens/s instead of 58.9, and the guides take 61, 51, 102, 36
+  and 41 s instead of 20, 15, 28, 9 and 20. embeddinggemma needs no GPU: the 20 texts in 1.9 s. The other computers in the
+  hardware table of the README are an estimate from these numbers and from the 16 GB that OpenAI states.
 - JupyterLab draws `text/vnd.mermaid` outputs, also the ones saved in the notebook, without any external service. GitHub
   does not, which is why each README has its own mermaid block.
 - Jupyter answers 200 to `localhost` and `127.0.0.1` and 403 to any other Host header.
@@ -230,7 +237,9 @@ Measured on Dan's Mac (M4 Pro, 24 GB, Docker VM with 8 GB) on 2026-12-12:
   one "modelo libre" without saying so.
 - Cloud alternative (root README), checked 2026-12-12: Groq `openai/gpt-oss-20b` with `langchain-groq` 1.2.1, Bedrock
   `openai.gpt-oss-20b-1:0` with `langchain-aws` 1.10.3. Both install next to the pinned versions and accept `bind_tools` and
-  `with_structured_output(method="json_schema")`; built with fake keys, never called.
+  `with_structured_output(method="json_schema")`; built with fake keys, never called. On Bedrock, changing `llm` is not enough:
+  its schemas reject `maxLength` with a 400 (guide 3), and `.content` is a list when the answer brings the reasoning (`.text`
+  works with every provider). Groq has a free plan (30 requests and 8,000 tokens per minute for this model).
 - `weaviate.connect_to_local(host="weaviate")` works from the notebook container. Users report that Weaviate's own Ollama
   module ignores the configured address: create the vectors from Python.
 

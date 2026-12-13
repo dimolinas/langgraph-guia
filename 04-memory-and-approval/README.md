@@ -1,27 +1,29 @@
 # Guía 4 · Memoria y permiso
 
-Un asistente que escribe un correo y **pregunta antes de enviarlo**. El correo llega a Mailpit, una bandeja de pruebas que guarda
-los mensajes y no los entrega a nadie: nada sale de tu computador.
+Esta guía construye un asistente que redacta un correo y **solicita autorización antes de enviarlo**. El mensaje llega a
+Mailpit, una bandeja de prueba que almacena los correos sin entregarlos a ningún destinatario, de modo que nada sale del
+equipo.
 
-Aprenderás a darle memoria a un grafo (`checkpointer` e **hilos**), a pausarlo hasta que una persona responda (`interrupt`) y a
-continuar después (`Command(resume=...)`).
+Presenta la memoria de un grafo (`checkpointer` e **hilos**), la pausa hasta que una persona responda (`interrupt`) y la
+reanudación posterior (`Command(resume=...)`).
 
-## Cómo ejecutarla
+## Ejecución
 
-Con Docker y Ollama abiertos, y el modelo descargado (`ollama pull gpt-oss:20b`), desde esta carpeta:
+Con Docker y Ollama en ejecución y el modelo descargado (`ollama pull gpt-oss:20b`), desde esta carpeta:
 
 ```sh
 docker compose up
 ```
 
-Abre <http://localhost:8804> y ejecuta las celdas en orden con <kbd>Shift</kbd> + <kbd>Enter</kbd>. La bandeja de
-correo está en <http://localhost:8814>. Para terminar,
-presiona <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.
+El notebook queda disponible en <http://localhost:8804> y la bandeja de correo, en <http://localhost:8814>. Las celdas se
+ejecutan en orden con <kbd>Shift</kbd> + <kbd>Enter</kbd>, y la guía se detiene con <kbd>Ctrl</kbd> + <kbd>C</kbd> en la
+terminal.
 
-Usamos un modelo libre que corre en tu propio computador. Si tu computador no puede con él, mira
-[qué otras opciones hay](../README.md#los-modelos).
+El modelo es libre y se ejecuta en el propio equipo. El README principal detalla los [requisitos de
+hardware](../README.md#requisitos-de-hardware) y las
+[alternativas](../README.md#alternativas-si-el-equipo-no-cumple-los-requisitos) para los equipos que no los cumplen.
 
-## El grafo
+## Estructura del grafo
 
 ```mermaid
 flowchart TD
@@ -34,20 +36,23 @@ flowchart TD
     cancel --> fin
 ```
 
-`ask_permission` solo pregunta. El envío vive en otro nodo, `send`, al que solo se llega con un «sí».
+`ask_permission` se limita a preguntar. El envío corresponde a otro nodo, `send`, al que solo se llega con una respuesta
+afirmativa.
 
-## Qué mirar
+## Aspectos por observar
 
-- La sección 3: el mismo correo sale dos veces cuando el nodo lo envía antes de preguntar.
-- La sección 4: con «no», la bandeja queda vacía.
-- La sección 5: un grafo nuevo, que no ha ejecutado nada, encuentra el correo esperando donde quedó.
-- Las respuestas («sí», «no» o un cambio) son variables: cámbialas y ejecuta la celda otra vez.
+- Sección 3: el mismo correo se envía dos veces cuando el nodo lo envía antes de preguntar.
+- Sección 4: con la respuesta «no», la bandeja permanece vacía.
+- Sección 5: un grafo nuevo, que no ha ejecutado ningún paso, encuentra el correo en el punto en que quedó pendiente.
+- Las respuestas («sí», «no» o un cambio) son variables que pueden modificarse para repetir la ejecución.
 
-## Si algo falla
+## Solución de problemas
 
-- **No conecta con el modelo:** abre Ollama y comprueba con `ollama list` que el modelo está descargado. Solo lo probamos en
-  Mac; en Linux hay que permitir que Ollama atienda a los contenedores (lo explica su
-  [documentación](https://docs.ollama.com/faq)).
-- **La primera respuesta tarda:** Ollama está cargando el modelo en memoria. Las siguientes son rápidas.
-- **El puerto 8814 está ocupado:** usa otro con `MAIL_PORT=8815 docker compose up`. La dirección de la bandeja cambia con él.
-- **Quieres empezar de cero:** borra la carpeta `data/`, donde se guarda la memoria.
+- **No hay conexión con el modelo:** verificar que Ollama esté en ejecución y que el modelo aparezca en `ollama list`. Las
+  guías se verificaron solo en macOS; en Linux es necesario permitir que Ollama atienda a los contenedores, como explica su
+  [documentación](https://docs.ollama.com/faq).
+- **La primera respuesta tarda:** Ollama carga el modelo en memoria la primera vez. Las respuestas siguientes son más
+  rápidas.
+- **El puerto 8814 está ocupado:** puede utilizarse otro con `MAIL_PORT=8815 docker compose up`. La dirección de la bandeja
+  cambia en consecuencia.
+- **Reinicio de la memoria:** para comenzar de nuevo se elimina la carpeta `data/`, donde se guarda.

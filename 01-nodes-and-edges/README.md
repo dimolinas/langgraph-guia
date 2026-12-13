@@ -1,26 +1,28 @@
 # Guía 1 · Nodos y aristas
 
-Un contestador de mensajes para una panadería inventada. Empieza con un grafo de dos nodos y termina con un modelo que
-clasifica cada mensaje (saludo, pregunta o queja) y lo manda por el camino que le corresponde.
+Esta guía construye un sistema que responde los mensajes de una panadería ficticia. Parte de un grafo de dos nodos y llega a
+uno en el que un modelo de lenguaje clasifica cada mensaje (saludo, pregunta o queja) y el grafo lo dirige al nodo
+correspondiente.
 
-Aprenderás qué es el **estado**, un **nodo**, una **arista** y una **arista condicional**, y por qué el código dibuja los
-caminos posibles mientras el modelo solo escoge uno.
+Presenta los conceptos de **estado**, **nodo**, **arista** y **arista condicional**, y muestra por qué el código define los
+caminos posibles mientras el modelo solo elige uno de ellos.
 
-## Cómo ejecutarla
+## Ejecución
 
-Con Docker y Ollama abiertos, y el modelo descargado (`ollama pull gpt-oss:20b`), desde esta carpeta:
+Con Docker y Ollama en ejecución y el modelo descargado (`ollama pull gpt-oss:20b`), desde esta carpeta:
 
 ```sh
 docker compose up
 ```
 
-Abre <http://localhost:8801> y ejecuta las celdas en orden con <kbd>Shift</kbd> + <kbd>Enter</kbd>. Para terminar,
-presiona <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.
+El notebook queda disponible en <http://localhost:8801>. Las celdas se ejecutan en orden con <kbd>Shift</kbd> +
+<kbd>Enter</kbd>, y la guía se detiene con <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.
 
-Usamos un modelo libre que corre en tu propio computador. Si tu computador no puede con él, mira
-[qué otras opciones hay](../README.md#los-modelos).
+El modelo es libre y se ejecuta en el propio equipo. El README principal detalla los [requisitos de
+hardware](../README.md#requisitos-de-hardware) y las
+[alternativas](../README.md#alternativas-si-el-equipo-no-cumple-los-requisitos) para los equipos que no los cumplen.
 
-## El grafo
+## Estructura del grafo
 
 ```mermaid
 flowchart TD
@@ -33,19 +35,20 @@ flowchart TD
     answer_complaint --> fin
 ```
 
-Las flechas punteadas son la arista condicional: en cada mensaje se toma una.
+Las flechas punteadas representan la arista condicional: con cada mensaje se sigue una sola.
 
-## Qué mirar
+## Aspectos por observar
 
-- Lo que devuelve cada nodo: solo las claves que cambió, no el estado completo.
-- La sección 2: una arista condicional sin modelo, solo con un `if`.
-- La sección 4: `stream` muestra qué devolvió cada nodo y en qué orden.
-- Cambia los mensajes de prueba y ejecuta la celda otra vez.
+- El valor que devuelve cada nodo: solo las claves que modificó, no el estado completo.
+- Sección 2: una arista condicional sin modelo, basada únicamente en un `if`.
+- Sección 4: `stream` muestra qué devolvió cada nodo y en qué orden.
+- Los mensajes de prueba pueden modificarse para observar cómo cambia el recorrido.
 
-## Si algo falla
+## Solución de problemas
 
-- **No conecta con el modelo:** abre Ollama y comprueba con `ollama list` que el modelo está descargado. Solo lo probamos en
-  Mac; en Linux hay que permitir que Ollama atienda a los contenedores (lo explica su
-  [documentación](https://docs.ollama.com/faq)).
-- **La primera respuesta tarda:** Ollama está cargando el modelo en memoria. Las siguientes son rápidas.
-- **Los dibujos no aparecen:** se ven en JupyterLab. GitHub no muestra los que están guardados en el notebook.
+- **No hay conexión con el modelo:** verificar que Ollama esté en ejecución y que el modelo aparezca en `ollama list`. Las
+  guías se verificaron solo en macOS; en Linux es necesario permitir que Ollama atienda a los contenedores, como explica su
+  [documentación](https://docs.ollama.com/faq).
+- **La primera respuesta tarda:** Ollama carga el modelo en memoria la primera vez. Las respuestas siguientes son más
+  rápidas.
+- **Los diagramas no aparecen:** se muestran en JupyterLab. GitHub no representa los que están guardados en el notebook.

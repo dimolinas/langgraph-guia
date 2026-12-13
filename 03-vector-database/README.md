@@ -1,26 +1,29 @@
 # Guía 3 · Base vectorial
 
-Un asistente que responde preguntas sobre un café inventado y dice de qué texto sacó cada dato. Guarda 20 textos cortos en
-Weaviate, una base vectorial, y los busca por su significado y no por las palabras exactas.
+Esta guía construye un asistente que responde preguntas sobre un café ficticio e indica de qué texto proviene cada dato.
+Almacena 20 textos breves en Weaviate, una base de datos vectorial, y los busca por su significado y no por las palabras
+exactas.
 
-Aprenderás qué es el **vector** de un texto, qué es **RAG** (buscar primero y responder después) y cómo un grafo revisa lo que
-encontró y corrige su propia búsqueda.
+Presenta el concepto de **vector** de un texto, la técnica **RAG** (primero se buscan los textos pertinentes y después se
+responde con ellos) y la forma en que un grafo revisa los resultados y corrige su propia búsqueda.
 
-## Cómo ejecutarla
+## Ejecución
 
-Con Docker y Ollama abiertos, y los dos modelos descargados (`ollama pull gpt-oss:20b` y `ollama pull embeddinggemma`), desde esta carpeta:
+Con Docker y Ollama en ejecución y los dos modelos descargados (`ollama pull gpt-oss:20b` y `ollama pull embeddinggemma`),
+desde esta carpeta:
 
 ```sh
 docker compose up
 ```
 
-Abre <http://localhost:8803> y ejecuta las celdas en orden con <kbd>Shift</kbd> + <kbd>Enter</kbd>. Para terminar,
-presiona <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.
+El notebook queda disponible en <http://localhost:8803>. Las celdas se ejecutan en orden con <kbd>Shift</kbd> +
+<kbd>Enter</kbd>, y la guía se detiene con <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.
 
-Usamos un modelo libre que corre en tu propio computador. Si tu computador no puede con él, mira
-[qué otras opciones hay](../README.md#los-modelos).
+Ambos modelos se ejecutan en el propio equipo. El README principal detalla sus
+[licencias](../README.md#licencias-de-los-modelos), los [requisitos de hardware](../README.md#requisitos-de-hardware) y las
+[alternativas](../README.md#alternativas-si-el-equipo-no-cumple-los-requisitos) para los equipos que no los cumplen.
 
-## El grafo
+## Estructura del grafo
 
 ```mermaid
 flowchart TD
@@ -28,25 +31,27 @@ flowchart TD
     search --> review
     review -. "responden la pregunta" .-> answer
     review -. "no la responden" .-> rephrase
-    review -. "la segunda vez tampoco" .-> not_found
+    review -. "tampoco en el segundo intento" .-> not_found
     rephrase --> search
     answer --> fin([fin])
     not_found --> fin
 ```
 
-`search` trae siempre los tres textos más cercanos, respondan o no. Por eso `review` los lee y decide.
+`search` devuelve siempre los tres textos más cercanos, aunque no contengan la respuesta. Por esa razón, `review` los lee y
+decide.
 
-## Qué mirar
+## Aspectos por observar
 
-- La sección 3: dos frases que hablan de lo mismo quedan cerca aunque usen palabras distintas.
-- La sección 5: busca algo que no esté en los textos; la base vectorial devuelve tres de todas formas.
-- La sección 7: tres preguntas que toman tres caminos.
-- La sección 8: escribe tu pregunta en `MY_QUESTION` y ejecuta la celda otra vez.
+- Sección 3: dos frases sobre el mismo asunto quedan próximas aunque utilicen palabras distintas.
+- Sección 5: una búsqueda sobre un tema ausente de los textos también devuelve tres resultados.
+- Sección 7: tres preguntas que siguen tres recorridos diferentes.
+- Sección 8: la variable `MY_QUESTION` permite formular otras preguntas.
 
-## Si algo falla
+## Solución de problemas
 
-- **No conecta con el modelo:** abre Ollama y comprueba con `ollama list` que el modelo está descargado. Solo lo probamos en
-  Mac; en Linux hay que permitir que Ollama atienda a los contenedores (lo explica su
-  [documentación](https://docs.ollama.com/faq)).
-- **La primera respuesta tarda:** Ollama está cargando el modelo en memoria. Las siguientes son rápidas.
-- **Dice que no encuentra `embeddinggemma`:** descárgalo con `ollama pull embeddinggemma`.
+- **No hay conexión con el modelo:** verificar que Ollama esté en ejecución y que el modelo aparezca en `ollama list`. Las
+  guías se verificaron solo en macOS; en Linux es necesario permitir que Ollama atienda a los contenedores, como explica su
+  [documentación](https://docs.ollama.com/faq).
+- **La primera respuesta tarda:** Ollama carga el modelo en memoria la primera vez. Las respuestas siguientes son más
+  rápidas.
+- **No se encuentra `embeddinggemma`:** el modelo se descarga con `ollama pull embeddinggemma`.
